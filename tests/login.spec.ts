@@ -7,7 +7,7 @@ import path from 'path';
 const loginData = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../data/testData.json'), 'utf-8'));
 
 test.describe('Authentication Flow', () => {
-  test('should successfully log in with valid credentials', async ({ page }) => {
+  test('TC-POS-01 - should successfully log in with valid credentials', async ({ page }) => {
    const loginPage = new LoginPage(page);
 
     // Act
