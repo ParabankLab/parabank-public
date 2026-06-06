@@ -2,5 +2,9 @@
     {
         "user": "JohnDoe",
         "password": "pwd123"
+    },
+    {
+        "user": "non_existent_user_123",
+        "password": "abc456"    
     }
 ]

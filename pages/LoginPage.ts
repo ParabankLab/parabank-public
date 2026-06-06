@@ -25,5 +25,10 @@ export class LoginPage {
   }
 
   async clickOnRegisterLink()  {
-      
-  }; 
+      await this.page.getByRole('link', { name: 'Register' }).click();  
+  }
+
+  async clickOnForgotLoginInfoLink()  {
+      await this.page.getByRole('link', { name: 'Forgot Login Info' }).click();  
+  }
+}
