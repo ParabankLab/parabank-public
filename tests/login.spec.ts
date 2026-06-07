@@ -6,41 +6,41 @@ import path from 'path';
 //Reading data from json file
 const loginData = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../data/testData.json'), 'utf-8'));
 
-let loginPage: any;
+let homePage: any;
 
 test.beforeAll('Open url', async ({ browser }) => {
   //const page = await browser.newPage();
-  loginPage = new HomePage(await browser.newPage());
-  await loginPage.navigate();
+  homePage = new HomePage(await browser.newPage());
+  await homePage.navigate();
 });
 
 
 test.describe('Positive Authentication Flow', () => {
 
-  test('TC-POS-02 - should successfully navigate to register page', async () => {
+  test('TC-CREATE-01 - delete all data from site', async () => {
     //Act
-    await loginPage.clickOnRegisterLink();
-    console.log("TC-POS-02 - should successfully navigate to register page: " + loginPage.page.url());
+    await homePage.clickOnRegisterLink();
+    console.log("TC-CREATE-01 - should successfully navigate to register page: " + homePage.page.url());
     // Assert
-    await expect(loginPage.page).toHaveURL(/.*register.htm/);
+    await expect(homePage.page).toHaveURL(/.*register.htm/);
 
   });
 
   test('TC-POS-03 - should successfully navigate to forgot login info page', async () => {
     //Act
-    await loginPage.clickOnForgotLoginInfoLink();
-    console.log("TC-POS-03 - should successfully navigate to forgot login info page: " + loginPage.page.url());
+    await homePage.clickOnForgotLoginInfoLink();
+    console.log("TC-POS-03 - should successfully navigate to forgot login info page: " + homePage.page.url());
     // Assert
-    await expect(loginPage.page).toHaveURL(/.*lookup.htm/);
+    await expect(homePage.page).toHaveURL(/.*lookup.htm/);
 
   });
 
   test('TC-POS-01 - should successfully log in with valid credentials', async () => {
     // Act
-    await loginPage.login(loginData[0].user, loginData[0].password);
-    console.log("TC-POS-01 - should successfully log in with valid credentials: " + loginPage.page.url());
+    await homePage.login(loginData[0].user, loginData[0].password);
+    console.log("TC-POS-01 - should successfully log in with valid credentials: " + homePage.page.url());
     // Assert
-    await expect(loginPage.page.locator('#leftPanel')).toContainText('Account Services');
+    await expect(homePage.page.locator('#leftPanel')).toContainText('Account Services');
   });
 });
 
