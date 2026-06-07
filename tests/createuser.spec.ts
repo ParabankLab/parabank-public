@@ -1,33 +1,51 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
+import { RegisterPage } from '../pages/RegisterPage';
 import fs from 'fs';
 import path from 'path';
 
 //Reading data from json file
 const loginData = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../data/testData.json'), 'utf-8'));
 
-let loginPage: any;
+
+let homePage: HomePage;
 
 test.beforeAll('Open url', async ({ browser }) => {
-  //const page = await browser.newPage();
-  loginPage = new HomePage(await browser.newPage());
-  await loginPage.navigate();
+  //Create a clean page context
+  const page = await browser.newPage();
+  homePage = new HomePage(page);
+  await homePage.navigate();
 });
 
 
 test.describe('Clear database and create user', () => {
 
-  test('TC-POS-02 - should successfully navigate to register page', async () => {
+  test('TC-CREATE-01 - delete all data from site', async () => {
     //Act
-    await loginPage.clickOnRegisterLink();
-    console.log("TC-POS-02 - should successfully navigate to register page: " + loginPage.page.url());
+    await homePage.cleanDatabase();
     // Assert
-    await expect(loginPage.page).toHaveURL(/.*register.htm/);
-
+    await expect(homePage['page']).toHaveURL(/.*db.htm/);
+    await expect(homePage['page'].locator('xpath=//*[@id="rightPanel"]/p/b')).toContainText('Database Cleaned');
   });
 
- 
-});
+  test('TC-CREATE-02 - click on Register link', async () => {
+    //Act
+    await homePage.clickOnRegisterLink();
+    // Assert
+    await expect(homePage['page']).toHaveURL(/.*register.htm/);
+  });
 
-
-
+  test('TC-CREATE-03 - fill registration form and click on REGISTER button', async () => {
+    const registerPage = new RegisterPage(homePage.getPage());
+    //Act
+    await homePage.clickOnRegisterLink();
+    await registerPage.waitForPageToLoad();
+    await registerPage.fillData(loginData.regData[0].firstname, loginData.regData[0].lastname,
+      loginData.regData[0].address, loginData.regData[0].city, loginData.regData[0].state, loginData.regData[0].zipCode,
+      loginData.regData[0].phoneCode, loginData.regData[0].ssn,
+      loginData.user[0].name, loginData.regData[0].password, loginData.regData[0].password);
+    await registerPage.clickOnRegisterButton();
+    //Assert
+    await expect(registerPage.getWelcomeMessage(loginData.user[0].name)).toBeVisible();
+  });
+}); 
