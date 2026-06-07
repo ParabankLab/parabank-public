@@ -1,7 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 
 export class HomePage {
-  private readonly page: Page;
+  public readonly page: Page;
   private readonly usernameInput: Locator;
   private readonly passwordInput: Locator;
   private readonly loginButton: Locator;
@@ -24,11 +24,20 @@ export class HomePage {
     await this.loginButton.click();
   }
 
-  async clickOnRegisterLink()  {
-      await this.page.getByRole('link', { name: 'Register' }).click();  
+  async clickOnRegisterLink() {
+    await this.page.getByRole('link', { name: 'Register' }).click();
   }
 
-  async clickOnForgotLoginInfoLink()  {
-      await this.page.getByRole('link', { name: 'Forgot Login Info' }).click();  
+  async clickOnForgotLoginInfoLink() {
+    await this.page.getByRole('link', { name: 'Forgot Login Info' }).click();
+  }
+
+  async cleanDatabase() {
+    await this.page.goto('https://parabank.parasoft.com/parabank/admin.htm');
+    await this.page.getByRole('button', { name: 'Clean' }).click();
+  }
+
+  getPage(): Page {
+    return this.page;
   }
 }
