@@ -1,10 +1,26 @@
-[
-    {
-        "user": "JohnDoe",
-        "password": "pwd123"
-    },
-    {
-        "user": "non_existent_user_123",
-        "password": "abc456"    
-    }
-]
+{
+    "user": [
+        {
+            "name": "JohnDoe",
+            "password": "pwd123"
+        },
+        {
+            "name": "non_existent_user_123",
+            "password": "abc456"
+        }
+    ],
+    "regData": [
+        {
+            "firstname": "John",
+            "lastname": "Doe",
+            "address": "123 Main St",
+            "city": "Anytown",
+            "state": "Anystate",
+            "zipCode": "12345",
+            "phoneCode": "555-1234",
+            "ssn": "123-45-6789",
+            "username": "johndoe123",
+            "password": "password123"
+        }
+    ]
+}
