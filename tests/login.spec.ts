@@ -1,5 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
+import { HomePage } from '../pages/HomePage';
 import fs from 'fs';
 import path from 'path';
 
@@ -10,7 +10,7 @@ let loginPage: any;
 
 test.beforeAll('Open url', async ({ browser }) => {
   //const page = await browser.newPage();
-  loginPage = new LoginPage(await browser.newPage());
+  loginPage = new HomePage(await browser.newPage());
   await loginPage.navigate();
 });
 
