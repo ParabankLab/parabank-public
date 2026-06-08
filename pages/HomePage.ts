@@ -7,6 +7,8 @@ export class HomePage {
   private readonly loginButton: Locator;
   private readonly logoutLink: Locator;
   private readonly cleanDbButton: Locator;
+  private readonly initializeDbButton: Locator;
+  private readonly baseURL: string = 'https://parabank.parasoft.com/';
 
   constructor(page: Page) {
     this.page = page;
@@ -15,11 +17,12 @@ export class HomePage {
     this.passwordInput = page.locator('input[name="password"]');
     this.loginButton = page.locator('input[value="Log In"]');
     this.logoutLink = page.getByRole('link', { name: 'Log Out' });
-    this.cleanDbButton = page.getByRole('button', { name: 'Clean' });
+    this.cleanDbButton = page.getByRole('button', { name: 'CLEAN' });
+    this.initializeDbButton = page.getByRole('button', { name: 'INITIALIZE' });
   }
 
   async navigate() {
-    await this.page.goto('https://parabank.parasoft.com/parabank/index.htm');
+    await this.page.goto(this.baseURL + 'parabank/index.htm');
   }
 
   async login(username: string, password: string) {
@@ -37,9 +40,10 @@ export class HomePage {
   }
 
   async cleanDatabase() {
-    await this.page.goto('https://parabank.parasoft.com/parabank/admin.htm');
+    await this.page.goto(this.baseURL + 'parabank/admin.htm');
     await this.cleanDbButton.click();
-  }
+    await this.initializeDbButton.click();
+    }
 
   getPage(): Page {
     return this.page;
@@ -47,10 +51,5 @@ export class HomePage {
 
   async clickOnLogoutLink() {
     await this.logoutLink.click();
-  }
-
-  async waitForPageToLoad() {
-    await this.page.waitForURL(/.*index*.htm/);
-    await this.page.getByRole('heading', { name: `Customer Login}`, exact: true }).waitFor({ state: 'visible', timeout: 5000 });
   }
 }
