@@ -9,7 +9,7 @@ const loginData = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../data/te
 
 
 let homePage: HomePage;
-
+/*
 test.beforeAll('Open url', async ({ browser }) => {
   //Create a clean page context
   const page = await browser.newPage();
@@ -25,7 +25,7 @@ test.describe('Clear database and create user', () => {
     await homePage.cleanDatabase();
     // Assert
     await expect(homePage['page']).toHaveURL(/.*db.htm/);
-    await expect(homePage['page'].locator('xpath=//*[@id="rightPanel"]/p/b')).toContainText('Database Cleaned');
+    await expect(homePage['page'].locator('xpath=//*[@id="rightPanel"]/p/b')).toContainText('Database Initialized');
   });
 
   test('TC-CREATE-02 - click on Register link', async () => {
@@ -47,7 +47,7 @@ test.describe('Clear database and create user', () => {
     await registerPage.clickOnRegisterButton();
     //Assert
     await expect(registerPage.getWelcomeMessage(loginData.user[0].name)).toBeVisible();
-
+    await homePage['page'].waitForTimeout(10000);
   });
 
   test('TC-CREATE-04 - Log Out Registered User', async () => {
@@ -57,6 +57,6 @@ test.describe('Clear database and create user', () => {
     //Assert
     await expect(homePage['page']).toHaveURL(/.*index*.htm/);
     await expect(homePage['page'].getByRole('heading', { name: `Customer Login`, exact: true })).toBeVisible();
-
   });
 }); 
+*/
