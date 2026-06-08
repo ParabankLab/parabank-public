@@ -47,5 +47,16 @@ test.describe('Clear database and create user', () => {
     await registerPage.clickOnRegisterButton();
     //Assert
     await expect(registerPage.getWelcomeMessage(loginData.user[0].name)).toBeVisible();
+
+  });
+
+  test('TC-CREATE-04 - Log Out Registered User', async () => {
+    const registerPage = new RegisterPage(homePage.getPage());
+    //Act
+    homePage.clickOnLogoutLink();
+    //Assert
+    await expect(homePage['page']).toHaveURL(/.*index*.htm/);
+    await expect(homePage['page'].getByRole('heading', { name: `Customer Login`, exact: true })).toBeVisible();
+
   });
 }); 

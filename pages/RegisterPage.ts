@@ -52,7 +52,6 @@ export class RegisterPage {
         await this.page.waitForURL(/.*register.htm/);
         // Ensure the first field is fully painted and ready for interaction
         await this.firstnameInput.waitFor({ state: 'visible', timeout: 5000 });
-        console.log("RegisterPage fully loaded at URL: " + this.page.url());
     }
 
     async clickOnRegisterButton() {
