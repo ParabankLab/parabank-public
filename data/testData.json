@@ -1,8 +1,8 @@
 {
     "user": [
         {
-            "name": "JohnDoe",
-            "password": "pwd123"
+            "name": "john",
+            "password": "demo"
         },
         {
             "name": "non_existent_user_123",
