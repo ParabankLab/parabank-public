@@ -12,13 +12,11 @@ const loginData = ParabankUtils.getTestData();
 
 test.beforeAll('Open url', async ({ browser }) => {
     homePage = new HomePage(await browser.newPage());
+    await homePage.page.goto(`${ParabankUtils.BASE_URL}parabank/admin.htm`);
     accountsOverviewPage = new AccountsOverviewPage(homePage.getPage());
-    adminPage = new AdminPage(await browser.newPage());
+    adminPage = new AdminPage(homePage.getPage());
     await adminPage.initDatabase();
-    await homePage.navigate();
-    await homePage.login(loginData.user[0].name, loginData.user[0].password);
     await accountsOverviewPage.clickOnAccountLink();
-    await accountsOverviewPage.waitForAdminPageToLoad();
 });
 
 
@@ -34,7 +32,7 @@ test.describe('Accounts Overview', () => {
         // Act
         const actualAccountNumbers = await accountsOverviewPage.getAccountNumbers();
         // Assert
-        expect(await actualAccountNumbers.join(",")).toContain(loginData.accounts.toString());
+        expect(actualAccountNumbers.join(",")).toContain(loginData.accounts.toString());
     });
 
 });
