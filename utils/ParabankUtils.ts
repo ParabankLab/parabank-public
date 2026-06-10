@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 export class ParabankUtils {
-    public static readonly BASE_URL: string = "https://parabank.parasoft.com/";
+    public static readonly BASE_URL: string = "http://localhost:8080/";
     constructor() {
     }
 
