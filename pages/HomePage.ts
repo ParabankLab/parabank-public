@@ -7,19 +7,20 @@ export class HomePage {
   private readonly passwordInput: Locator;
   private readonly loginButton: Locator;
   private readonly logoutLink: Locator;
-  
-  
+
+
   constructor(page: Page) {
-    this.page = page;    
+    this.page = page;
     this.usernameInput = page.locator('input[name="username"]');
     this.passwordInput = page.locator('input[name="password"]');
     this.loginButton = page.locator('input[value="Log In"]');
     this.logoutLink = page.getByRole('link', { name: 'Log Out' });
-   
+
   }
 
   async navigate() {
     await this.page.goto(ParabankUtils.BASE_URL + 'parabank/index.htm');
+    await this.page.waitForURL(ParabankUtils.BASE_URL + 'parabank/index.htm');
   }
 
   async login(username: string, password: string) {
