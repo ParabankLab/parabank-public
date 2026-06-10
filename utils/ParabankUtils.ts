@@ -20,7 +20,7 @@ export class ParabankUtils {
      * @param endpoint Use the exported Endpoints object
      */
     public static buildUrl(endpoint: EndpointType): string {
-        return `${this.BASE_URL}${endpoint}`;
+        return this.BASE_URL + endpoint;
     }
 
     public static getTestData() {
