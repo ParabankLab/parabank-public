@@ -4,7 +4,7 @@ import { ParabankUtils } from '../utils/ParabankUtils';
 
 
 let homePage: HomePage;
-const loginData = new ParabankUtils().getTestData();
+const loginData = ParabankUtils.getTestData();
 
 test.beforeAll('Open url', async ({ browser }) => {
   homePage = new HomePage(await browser.newPage());

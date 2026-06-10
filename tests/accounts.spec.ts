@@ -8,7 +8,7 @@ let homePage: HomePage;
 let accountsOverviewPage: AccountsOverviewPage;
 let adminPage: AdminPage;
 
-const loginData = new ParabankUtils().getTestData();
+const loginData = ParabankUtils.getTestData();
 
 test.beforeAll('Open url', async ({ browser }) => {
     homePage = new HomePage(await browser.newPage());

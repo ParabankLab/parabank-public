@@ -19,7 +19,7 @@ export class HomePage {
   }
 
   async navigate() {
-    await this.page.goto(new ParabankUtils().BASE_URL + 'parabank/index.htm');
+    await this.page.goto(ParabankUtils.BASE_URL + 'parabank/index.htm');
   }
 
   async login(username: string, password: string) {
