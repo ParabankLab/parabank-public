@@ -20,9 +20,10 @@ export class AccountsOverviewPage {
 
     async clickOnAccountLink() {
         await this.accountLinks.click();
+        await this.waitForAccountsPageToLoad();
     }  
     
-    async waitForAdminPageToLoad() {
+    async waitForAccountsPageToLoad() {
         await this.page.waitForURL(/.*overview*.htm/);
         await this.accountsTable.waitFor({ state: 'visible', timeout: 5000 });
     }
