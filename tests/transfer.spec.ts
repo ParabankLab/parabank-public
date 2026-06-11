@@ -31,14 +31,7 @@ test.describe('Transfer Funds between Accounts', () => {
 
     test('TC-TRANSFER-02 - check on account activity page if the transfer is made', async ({ testData }) => {
         await activityPage.navigate(testData.transferAccountData[0].toAccountId.toString());
-
-        // 2. Await the actual balance value into a raw string variable
         const actualBalance = await activityPage.getBalanceAmount();
-
-        console.log("balance should be: " + testData.transferAccountData[0].toAfterTrBalance.toString());
-        console.log("balance actually is: " + actualBalance); // This will print perfectly now!
-
-        // 3. Assert - Use a standard text/string comparison matcher
         expect(actualBalance).toContain(testData.transferAccountData[0].toAfterTrBalance.toString());
     });
 

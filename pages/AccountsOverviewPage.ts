@@ -20,7 +20,6 @@ export class AccountsOverviewPage {
     async getAccountNumbers(): Promise<string[]> {
         await this.page.waitForSelector('#accountTable tbody tr a', { state: 'visible' });
         const rows = await this.page.locator('#accountTable tbody tr a').allTextContents();
-        console.log("Number of account rows found: " + rows.length);
         return rows;
     }
 

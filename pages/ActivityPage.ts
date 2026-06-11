@@ -16,10 +16,7 @@ export class ActivityPage {
     }
 
     async getBalanceAmount() {
-       // await expect(this.accountBalance).not.toBeEmpty();
-        console.log("this.accountBalance: " + this.accountBalance);
         const text = await this.accountBalance.innerText();
-        console.log("text: " + text);
         return text.replace('$', '').trim();
     }
 }
