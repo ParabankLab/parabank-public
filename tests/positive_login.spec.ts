@@ -1,12 +1,10 @@
 import { test, expect } from '../fixtures/baseTest'; 
 import { HomePage } from '../pages/HomePage';
-//import { ParabankUtils } from '../utils/ParabankUtils';
 
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
 let homePage: HomePage;
-//const loginData = ParabankUtils.getTestData();
 
 test.beforeAll('Open url', async ({ browser }) => {
   homePage = new HomePage(await browser.newPage());
