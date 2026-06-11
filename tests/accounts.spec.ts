@@ -32,6 +32,5 @@ test.describe('Accounts Overview', () => {
         // Assert
         expect(actualAccountNumbers.join(",")).toContain(testData.accounts.toString());
     });
-
 });
 
