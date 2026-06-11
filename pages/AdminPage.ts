@@ -1,5 +1,5 @@
 import { Locator, Page } from '@playwright/test';
-import { ParabankUtils } from '../utils/ParabankUtils';
+import { Endpoints, ParabankUtils } from '../utils/ParabankUtils';
 
 export class AdminPage {
     public readonly page: Page;
@@ -13,7 +13,7 @@ export class AdminPage {
     }
 
     async navigate() {
-        await this.page.goto(ParabankUtils.BASE_URL + 'parabank/admin.htm');
+        await this.page.goto(ParabankUtils.buildUrl(Endpoints.ADMIN));
     }
   
     async clickOnAdminLink() {

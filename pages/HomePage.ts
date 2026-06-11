@@ -1,5 +1,5 @@
 import { Locator, Page } from '@playwright/test';
-import { ParabankUtils } from '../utils/ParabankUtils';
+import { Endpoints, ParabankUtils } from '../utils/ParabankUtils';
 
 export class HomePage {
   public readonly page: Page;
@@ -19,8 +19,8 @@ export class HomePage {
   }
 
   async navigate() {
-    await this.page.goto(ParabankUtils.BASE_URL + 'parabank/index.htm');
-    await this.page.waitForURL(ParabankUtils.BASE_URL + 'parabank/index.htm');
+    await this.page.goto(ParabankUtils.buildUrl(Endpoints.INDEX));
+    await this.page.waitForURL(ParabankUtils.buildUrl(Endpoints.INDEX));
   }
 
   async login(username: string, password: string) {

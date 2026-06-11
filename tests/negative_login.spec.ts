@@ -1,10 +1,7 @@
-import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
-import { ParabankUtils } from '../utils/ParabankUtils';
-
+import { test, expect } from '../fixtures/baseTest'; 
 
 let homePage: HomePage;
-const loginData = ParabankUtils.getTestData();
 
 test.beforeAll('Open url', async ({ browser }) => {
   homePage = new HomePage(await browser.newPage());
@@ -22,11 +19,9 @@ test.describe('Negative Authentication Flow', () => {
     await expect(homePage['page'].getByRole('heading', { name: `Customer Login`, exact: true })).toBeVisible();
   });
 
-  test('TC-NEG-01 - should display error message for invalid login credentials', async () => {
-
+  test('TC-NEG-01 - should display error message for invalid login credentials', async ({ testData }) => {
     // Act
-    await homePage.login(loginData.user[1].name, loginData.user[1].password);
-    console.log("Login attempted with username: " + loginData.user[1].name + " and password: " + loginData.user[0].password);
+    await homePage.login(testData.user[1].name, testData.user[1].password);
     // Assert
     await expect(homePage.page.locator('#rightPanel')).toContainText('The username and password could not be verified.');
   });

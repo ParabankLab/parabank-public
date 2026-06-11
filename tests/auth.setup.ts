@@ -3,7 +3,6 @@ import { HomePage } from '../pages/HomePage';
 import { ParabankUtils } from '../utils/ParabankUtils';
 import path from 'path';
 import fs from 'fs';
-import { console } from 'inspector/promises';
 
 const loginData = ParabankUtils.getTestData();
 const authDir = path.join(__dirname, '../playwright/.auth');
