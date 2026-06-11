@@ -1,19 +1,24 @@
 import fs from 'fs';
 import path from 'path';
 
+
+
 export const Endpoints = {
     INDEX: 'parabank/index.htm',
     ADMIN: 'parabank/admin.htm',
     OVERVIEW: 'parabank/overview.htm',
     REGISTER: 'parabank/register.htm',
     TRANSFER: 'parabank/transfer.htm',
+    ACTIVITY: 'parabank/activity.htm?id=',
+    TRANSFER_API: '**/parabank/services_proxy/bank/transfer**',
     ACCOUNTS_API: '**/parabank/services_proxy/bank/customers/**/accounts'
 } as const;
 
 export type EndpointType = typeof Endpoints[keyof typeof Endpoints];
 
 export class ParabankUtils {
-    public static readonly BASE_URL: string = "https://parabank.parasoft.com/";
+    public static readonly BASE_URL: string = "http://localhost:8080/";
+    public static readonly SHOW_TRANSFER_COMPLETE: string = "Transfer Complete!";
  
     /**
      * Programmatically constructs absolute URLs safely
