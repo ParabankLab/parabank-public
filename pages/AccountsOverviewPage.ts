@@ -26,7 +26,7 @@ export class AccountsOverviewPage {
     async getAccountSum(): Promise<string> {
         await this.page.waitForSelector('#accountTable tbody tr b', { state: 'visible' });
         const total = await this.page.locator('#accountTable tbody tr b').allTextContents();
-        return total[0];
+        return total[1].slice(1);
     }
 
     async clickOnAccountLink() {
