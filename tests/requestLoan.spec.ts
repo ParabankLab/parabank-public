@@ -1,13 +1,11 @@
 import { test, expect } from '../fixtures/baseTest';
 import { AccountsOverviewPage } from '../pages/AccountsOverviewPage';
 import { ParabankUtils, Endpoints } from '../utils/ParabankUtils';
-import { TransferPage } from '../pages/TransferPage';
 import { ActivityPage } from '../pages/ActivityPage';
 import { AdminPage } from '../pages/AdminPage';
 import { RequestLoanPage } from '../pages/RequestLoanPage';
 
 let accountsOverviewPage: AccountsOverviewPage;
-let transferPage: TransferPage;
 let activityPage: ActivityPage;
 let adminPage: AdminPage;
 let requestLoanPage: RequestLoanPage;
