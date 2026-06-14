@@ -1,3 +1,6 @@
+# created by
+Tamás András Péter 2026-06
+
 # parabank# ParaBank Test Automation Ecosystem (Playwright + TypeScript)
 
 A production-grade, highly scalable end-to-end testing framework built using modern web architecture and AI-augmented engineering principles.
