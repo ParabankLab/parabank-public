@@ -13,11 +13,11 @@ let adminPage: AdminPage;
 let requestLoanPage: RequestLoanPage;
 
 
-test.beforeAll('Open url', async ({ browser }) => {
-    requestLoanPage = new RequestLoanPage(await browser.newPage());
-    adminPage = new AdminPage(requestLoanPage.getPage());
-    activityPage = new ActivityPage(requestLoanPage.getPage());
-    accountsOverviewPage = new AccountsOverviewPage(requestLoanPage.getPage());
+test.beforeEach('Open url', async ({ page }) => {
+    requestLoanPage = new RequestLoanPage(page);
+    adminPage = new AdminPage(page);
+    activityPage = new ActivityPage(page);
+    accountsOverviewPage = new AccountsOverviewPage(page);
     await adminPage.navigate();
     await adminPage.initDatabase();
     await requestLoanPage.navigate();
@@ -34,7 +34,6 @@ test.describe('Request For Loan', () => {
         await requestLoanPage.clickOnApplyNowButton();
         // Assert
         newAccountNumber = await requestLoanPage.getNewAccountNumber();
-        console.log("new account: " + await requestLoanPage.getNewAccountNumber())
         await expect(requestLoanPage.getLoanConfirmationMessage()).toContainText(ParabankUtils.SHOW_LOAN_REQUEST_PROCESSED);
         (await requestLoanPage.getNewAccountLink()).click();
         await expect(activityPage['page']).toHaveURL(ParabankUtils.BASE_URL + Endpoints.ACTIVITY + newAccountNumber);

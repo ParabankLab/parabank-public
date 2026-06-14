@@ -6,8 +6,8 @@ test.use({ storageState: { cookies: [], origins: [] } });
 
 let homePage: HomePage;
 
-test.beforeAll('Open url', async ({ browser }) => {
-  homePage = new HomePage(await browser.newPage());
+test.beforeEach('Open url', async ({ page }) => {
+  homePage = new HomePage(page);
   await homePage.navigate();
 });
 

@@ -8,11 +8,11 @@ let homePage: HomePage;
 let accountsOverviewPage: AccountsOverviewPage;
 let adminPage: AdminPage;
 
-test.beforeAll('Open url', async ({ browser }) => {
-    homePage = new HomePage(await browser.newPage());
+test.beforeEach('Open url', async ({ page }) => {
+    homePage = new HomePage(page);
     await homePage.page.goto(ParabankUtils.buildUrl(Endpoints.ADMIN));
-    accountsOverviewPage = new AccountsOverviewPage(homePage.getPage());
-    adminPage = new AdminPage(homePage.getPage());
+    accountsOverviewPage = new AccountsOverviewPage(page);
+    adminPage = new AdminPage(page);
     await adminPage.initDatabase();
     await accountsOverviewPage.clickOnAccountLink();
 });

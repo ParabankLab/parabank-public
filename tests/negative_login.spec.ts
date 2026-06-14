@@ -3,8 +3,8 @@ import { test, expect } from '../fixtures/baseTest';
 
 let homePage: HomePage;
 
-test.beforeAll('Open url', async ({ browser }) => {
-  homePage = new HomePage(await browser.newPage());
+test.beforeEach('Open url', async ({ page }) => {
+  homePage = new HomePage(page);
   await homePage.navigate();
 });
 
