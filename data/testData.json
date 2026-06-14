@@ -61,5 +61,11 @@
             "downPayment": 200.00,
             "totalSum": 3692.67
         }
+    ],
+    "mockAccountData": [
+        {
+            "amount": 55000.00,
+            "balance": 55100.00
+        }
     ]
 }
