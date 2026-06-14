@@ -27,6 +27,7 @@ export class TransferPage {
     }
 
     async fillTransferAmount(amount: string) {
+        await expect(this.amountInput).toBeVisible();
         await this.amountInput.fill(amount);
     }
 
