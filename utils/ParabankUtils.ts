@@ -1,5 +1,3 @@
-import { Page } from '@playwright/test';
-import { AdminPage } from '../pages/AdminPage';
 import fs from 'fs';
 import path from 'path';
 
@@ -22,10 +20,6 @@ export class ParabankUtils {
     public static readonly SHOW_TRANSFER_COMPLETE: string = "Transfer Complete!";
     public static readonly SHOW_LOAN_REQUEST_PROCESSED: string = "Loan Request Processed";
 
-    /**
-     * Programmatically constructs absolute URLs safely
-     * @param endpoint Use the exported Endpoints object
-     */
     public static buildUrl(endpoint: EndpointType): string {
         return this.BASE_URL + endpoint;
     }
@@ -34,5 +28,7 @@ export class ParabankUtils {
         const loginData = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../data/testData.json'), 'utf-8'));
         return loginData;
     }
- 
+
+  
+
 }
